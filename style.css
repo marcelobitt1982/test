@@ -1,0 +1,63 @@
+/* Container que alinha a barra de pesquisa e o filtro de coluna */
+    .search-container {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 15px;
+        width: 100%;
+    }
+
+    /* Campo de busca e seletor de coluna translúcidos */
+    input, select {
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        font-size: 16px;
+        color: white;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        outline: none;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    input {
+        flex: 1; /* Ocupa o maior espaço disponível */
+    }
+
+    select {
+        min-width: 200px;
+        cursor: pointer;
+    }
+
+    /* Fundo escuro nas opções do dropdown para facilitar a leitura */
+    select option {
+        background-color: #0c3654;
+        color: white;
+    }
+
+    input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    input:focus, select:focus {
+        border-color: #25bbdd;
+        box-shadow: 0 0 12px rgba(37, 187, 221, 0.5);
+    }
+
+    /* Contador de resultados */
+    #resultCount {
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: #25bbdd;
+    }
+
+    /* No celular: coloca a barra de coluna debaixo da barra de pesquisa */
+    @media (max-width: 600px) {
+        .search-container {
+            flex-direction: column;
+        }
+        select {
+            width: 100%;
+        }
+    }
