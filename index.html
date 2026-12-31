@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 
-   <!-- ===== SENHA DE ENTRADA (colar logo depois de <body>) ===== -->
+   <!-- SENHA DE ENTRADA, colar logo depois de body -->
 <style>
 #tela-senha{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(160deg,#0b3d91,#1565c0 55%,#0d47a1);font-family:Arial,sans-serif;color:#fff;text-align:center;padding:20px;box-sizing:border-box}
 #tela-senha h1{margin:0;font-size:26px;font-weight:600}
@@ -16,52 +16,50 @@
 .tremer{animation:tremer .25s ease 2}
 </style>
 <div id="tela-senha">
-  <h1>🔒 Acesso protegido</h1>
-  <p>Digite a senha para entrar</p>
-  <div id="caixas-senha">
-    <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
-    <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
-    <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
-    <input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
-  </div>
-  <div id="erro-senha"></div>
+<h1>Accès protégé</h1>
+<p>Entrez le mot de passe pour accéder</p>
+<div id="caixas-senha">
+<input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+<input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+<input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+<input type="password" inputmode="numeric" maxlength="1" autocomplete="off">
+</div>
+<div id="erro-senha"></div>
 </div>
 <script>
 (function(){
-  var SENHA="2027";
-  var tela=document.getElementById("tela-senha");
-  var caixas=[].slice.call(document.querySelectorAll("#caixas-senha input"));
-  var erro=document.getElementById("erro-senha");
-  if(sessionStorage.getItem("acesso-liberado")==="1"){tela.remove();return;}
-  document.body.style.overflow="hidden";
-  caixas[0].focus();
-  caixas.forEach(function(caixa,i){
-    caixa.addEventListener("input",function(){
-      caixa.value=caixa.value.replace(/\D/g,"").slice(-1);
-      if(caixa.value&&i<3)caixas[i+1].focus();
-      verificar();
-    });
-    caixa.addEventListener("keydown",function(e){
-      if(e.key==="Backspace"&&!caixa.value&&i>0){caixas[i-1].focus();caixas[i-1].value="";}
-    });
-  });
-  function verificar(){
-    var digitado=caixas.map(function(c){return c.value;}).join("");
-    if(digitado.length<4)return;
-    if(digitado===SENHA){
-      sessionStorage.setItem("acesso-liberado","1");
-      document.body.style.overflow="";
-      tela.remove();
-    }else{
-      erro.textContent="Senha incorreta. Tente de novo.";
-      tela.classList.remove("tremer");void tela.offsetWidth;tela.classList.add("tremer");
-      caixas.forEach(function(c){c.value="";});
-      caixas[0].focus();
-    }
-  }
+var SENHA="2027";
+var tela=document.getElementById("tela-senha");
+var caixas=[].slice.call(document.querySelectorAll("#caixas-senha input"));
+var erro=document.getElementById("erro-senha");
+document.body.style.overflow="hidden";
+caixas[0].focus();
+caixas.forEach(function(caixa,i){
+caixa.addEventListener("input",function(){
+caixa.value=caixa.value.replace(/\D/g,"").slice(-1);
+if(caixa.value&&i<3)caixas[i+1].focus();
+verificar();
+});
+caixa.addEventListener("keydown",function(e){
+if(e.key==="Backspace"&&!caixa.value&&i>0){caixas[i-1].focus();caixas[i-1].value="";}
+});
+});
+function verificar(){
+var digitado=caixas.map(function(c){return c.value;}).join("");
+if(digitado.length<4)return;
+if(digitado===SENHA){
+document.body.style.overflow="";
+tela.remove();
+}else{
+erro.textContent="Mot de passe incorrect. Réessayez.";
+tela.classList.remove("tremer");void tela.offsetWidth;tela.classList.add("tremer");
+caixas.forEach(function(c){c.value="";});
+caixas[0].focus();
+}
+}
 })();
 </script>
-<!-- ===== FIM DA SENHA ===== -->
+<!-- FIM DA SENHA --> --> FIM DA SENHA quando o texto carrega.
   
 
 <title>TEST</title>
